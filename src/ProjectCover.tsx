@@ -1,6 +1,6 @@
 import './project-covers.css'
 
-type CoverKind = 'tracker' | 'suwaderm' | 'expenses'
+type CoverKind = 'tracker' | 'suwaderm' | 'expenses' | 'tours'
 
 function TaskPreview() {
   return (
@@ -56,12 +56,25 @@ function ExpensePreview() {
   )
 }
 
+function PostcardPreview() {
+  return (
+    <div className="pc-postcard">
+      <div className="pc-coast"><i className="pc-island" /><i className="pc-sail" /></div>
+      <div className="pc-postcard-caption">
+        <strong>Island Tours</strong>
+        <span className="pc-small">SRI LANKA</span>
+      </div>
+    </div>
+  )
+}
+
 export function ProjectCover({ kind }: { kind: CoverKind }) {
   return (
     <div className={'pc-cover pc-' + kind} aria-hidden="true">
       {kind === 'tracker' && <TaskPreview />}
       {kind === 'suwaderm' && <ScanPreview />}
       {kind === 'expenses' && <ExpensePreview />}
+      {kind === 'tours' && <PostcardPreview />}
     </div>
   )
 }

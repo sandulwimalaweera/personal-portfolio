@@ -82,12 +82,17 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.65rem); font-weight: 620; line-height: 1.12
 .repo-link:hover { color: var(--mint); }
 .repo-link .icon { width: 16px; height: 16px; }
 .projects-grid, .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1200px) {
+  .projects-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .project-card { display: flex; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .2s, border-color .2s; }
 .project-card:hover { border-color: var(--mint); transform: translateY(-3px); }
 .project-link { display: flex; flex: 1; flex-direction: column; overflow: hidden; min-width: 0; border-radius: inherit; }
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 1.3rem 1.45rem 1.5rem; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; font: .77rem var(--mono); text-transform: uppercase; letter-spacing: .085em; color: var(--muted); }
 .card-meta .icon { height: 17px; width: 17px; }
+.live-link-label { color: var(--mint); text-transform: none; letter-spacing: normal; text-decoration: underline; text-underline-offset: .2em; }
 h3 { font-size: 1.45rem; letter-spacing: -.035em; font-weight: 620; line-height: 1.25; }
 .card-body h3 { margin: .62rem 0 .5rem; }
 .card-body p, .about-layout p, .skill p, .contact-layout p { color: var(--muted); line-height: 1.65; }
@@ -96,6 +101,12 @@ h3 { font-size: 1.45rem; letter-spacing: -.035em; font-weight: 620; line-height:
 .detail-section, .contact-section { border-block: 1px solid var(--line); background: var(--surface); }
 .about-layout, .contact-layout { display: flex; justify-content: space-between; align-items: start; gap: 2rem; padding-block: clamp(3.6rem, 6vw, 5rem); }
 .about-layout > div { max-width: 41rem; flex: 1; }
+.education-list { display: grid; gap: 1.5rem; }
+.education-list article { border-left: 2px solid var(--line); padding-left: 1.15rem; }
+.education-list .study-date { color: var(--mint); font: .88rem var(--mono); }
+.education-list h3 { margin: .5rem 0; font-size: 1.25rem; }
+.contact-details { display: grid; gap: .5rem; font-style: normal; }
+.contact-details a { color: var(--mint); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .about-layout .about-lead { font-size: 1.4rem; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); margin-bottom: .7rem; }
 .skills-section { padding-block: clamp(3.6rem, 6vw, 5rem); }
 .skill-grid { margin-top: 2rem; }

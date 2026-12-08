@@ -5,8 +5,16 @@ import { ProjectCover } from './ProjectCover'
 import './style.css'
 
 const github = 'https://github.com/sandulwimalaweera'
-const sections = ['Home', 'Projects', 'About', 'Skills', 'Contact'] as const
+const sections = ['Home', 'Projects', 'About', 'Education', 'Skills', 'Contact'] as const
 const projects = [
+  {
+    kind: 'tours',
+    name: 'Treasury Island Tours',
+    platform: 'Client website',
+    description: 'I built this WordPress site for a Sri Lankan tour operator to showcase island destinations, tour packages, and airport transfers.',
+    tags: ['WordPress'],
+    website: 'https://treasuryislandtours.com/',
+  },
   {
     kind: 'tracker',
     name: 'Personal Tracker',
@@ -112,8 +120,8 @@ function Portfolio() {
         <div className="hero-copy">
           <p className="greeting">Hello, I’m</p>
           <h1 id="name">Sandul <span>Wimalaweera</span></h1>
-          <p className="role">Full-stack developer</p>
-          <p className="summary">I build web and mobile apps for everyday life,<br className="wide-break" /> working with React, Laravel, and Flutter.</p>
+          <p className="role">Software engineering graduate</p>
+          <p className="summary">I build websites and mobile apps in Galle, Sri Lanka,<br className="wide-break" /> from WordPress sites for clients to on-device tools in Flutter.</p>
           <div className="actions">
             <a className="button primary" href="#projects"><Icon name="layers" />View projects</a>
             <a className="button secondary" href={import.meta.env.BASE_URL + 'sandul-wimalaweera-cv.pdf'} download="Sandul_Wimalaweera_CV.pdf"><Icon name="download" />Download CV</a>
@@ -129,10 +137,15 @@ function Portfolio() {
         </div>
         <div className="projects-grid">
           {projects.map(project => <article className="project-card" key={project.kind}>
-            <a className="project-link" href={github + '/' + project.repository} aria-label={'View ' + project.name + ' on GitHub'}>
+            <a className="project-link"
+              href={'website' in project ? project.website : github + '/' + project.repository}
+              aria-label={'website' in project ? 'Visit ' + project.name + ' website' : 'View ' + project.name + ' on GitHub'}>
               <ProjectCover kind={project.kind} />
               <div className="card-body">
-                <div className="card-meta">{project.platform}<Icon name="github" /></div>
+                <div className="card-meta">
+                  {project.platform}
+                  {'website' in project ? <span className="live-link-label">Visit website</span> : <Icon name="github" />}
+                </div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -144,9 +157,30 @@ function Portfolio() {
 
       <section id="about" className="detail-section"><div className="container about-layout">
         <h2>About me<span className="period">.</span></h2>
-        <div><p className="about-lead">I’m Sandul, a developer and University of Westminster student based in Galle, Sri Lanka.</p>
-        <p>I like building tools that answer everyday questions: what’s due next, how a project is going, or where this month’s spending went. My work spans React interfaces, Laravel backends, and Flutter apps.</p></div>
+        <div><p className="about-lead">I’m Sandul, a University of Westminster graduate with over two years of hands-on experience in web and mobile development through academic projects and an industry placement.</p>
+        <p>From July 2024 to July 2025, I worked as an Intern Web Designer at Weblook International in Colombo. I built responsive client websites with WordPress and Elementor, used Figma for design, and worked on front ends with Vue.js and Bootstrap.</p></div>
       </div></section>
+      <section id="education" className="container about-layout" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education<span className="period">.</span></h2>
+        <div className="education-list">
+          <article>
+            <p className="study-date">2022 – 2026</p>
+            <h3>BEng (Hons) Software Engineering with Industrial Placement</h3>
+            <p>University of Westminster, delivered at the Informatics Institute of Technology (IIT), Colombo.</p>
+            <p>Awarded Upper Second Class Honours on 6 August 2026.</p>
+          </article>
+          <article>
+            <p className="study-date">2023 – Present</p>
+            <h3>Advanced Professional Java Developer Program</h3>
+            <p>Academy of Computer Programming and Training</p>
+          </article>
+          <article>
+            <p className="study-date">A/L: 2021 · O/L: 2018</p>
+            <h3>G.C.E. Advanced Level &amp; Ordinary Level</h3>
+            <p>Richmond College, Galle</p>
+          </article>
+        </div>
+      </section>
       <section id="skills" className="container skills-section" aria-labelledby="skills-heading">
         <h2 id="skills-heading">My toolkit<span className="period">.</span></h2>
         <div className="skill-grid">{([
@@ -155,7 +189,15 @@ function Portfolio() {
           ['tools', 'Data & tools', 'Firebase Auth · Firestore · Git · Vite'],
         ] as const).map(([icon, title, skills]) => <div className="skill" key={title}><Icon name={icon}/><h3>{title}</h3><p>{skills}</p></div>)}</div>
       </section>
-      <section id="contact" className="contact-section"><div className="container contact-layout"><div><h2>Connect with me<span className="period">.</span></h2><p>Find me and follow my work on GitHub.</p></div><a className="button secondary" href={github}><Icon name="github" />@sandulwimalaweera</a></div></section>
+      <section id="contact" className="contact-section"><div className="container contact-layout">
+        <div><h2>Connect with me<span className="period">.</span></h2><p>I’m looking for opportunities in web and mobile development.</p></div>
+        <address className="contact-details">
+          <a href="mailto:sandulwimalaweera@gmail.com">sandulwimalaweera@gmail.com</a>
+          <a href="tel:+94763553928">+94 76 355 3928</a>
+          <a href="https://www.linkedin.com/in/sandul-wimalaweera-a64456296">LinkedIn: Sandul Wimalaweera</a>
+          <a href={github}>GitHub: @sandulwimalaweera</a>
+        </address>
+      </div></section>
     </main>
     <footer className="container footer"><Brand /><span>© {new Date().getFullYear()} Sandul Wimalaweera</span></footer>
   </>
