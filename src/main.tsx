@@ -1,206 +1,164 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ContourBackdrop } from './ContourBackdrop'
 import { ProjectCover } from './ProjectCover'
 import './style.css'
+import './portfolio-content.css'
 
-const github = 'https://github.com/sandulwimalaweera'
-const sections = ['Home', 'Projects', 'About', 'Education', 'Skills', 'Contact'] as const
-const projects = [
-  {
-    kind: 'tours',
-    name: 'Treasury Island Tours',
-    platform: 'Client website',
-    description: 'I built this WordPress site for a Sri Lankan tour operator to showcase island destinations, tour packages, and airport transfers.',
-    tags: ['WordPress'],
-    website: 'https://treasuryislandtours.com/',
-  },
-  {
-    kind: 'tracker',
-    name: 'Personal Tracker',
-    platform: 'Web app',
-    description: 'A private task dashboard that keeps daily work, deadlines, and progress in one place.',
-    tags: ['React', 'Laravel', 'TypeScript'],
-    repository: 'tdd_ai_app_3',
-  },
-  {
-    kind: 'suwaderm',
-    name: 'SuwaDerm',
-    platform: 'Mobile app',
-    description: 'A skin-support prototype that pairs a photo and a short questionnaire with on-device image classification.',
-    tags: ['Flutter', 'TensorFlow Lite', 'Firebase'],
-    repository: 'SUWADERM',
-  },
-  {
-    kind: 'expenses',
-    name: 'Expense Tracker',
-    platform: 'Mobile app',
-    description: 'A mobile spending journal with category filters and charts that show where the money goes.',
-    tags: ['Flutter', 'Dart', 'Firestore'],
-    repository: 'expense_tracker',
-  },
-] as const
+import { ThemeButton } from './ThemeButton'
+import { Icon } from './Icon'
+import { featuredProjects, github } from './projects'
+const linkedin = 'https://www.linkedin.com/in/sandul-wimalaweera-a64456296'
+const email = 'sandulwimalaweera@gmail.com'
+const sections = ['About', 'Experience', 'Projects', 'Education', 'Skills', 'Contact'] as const
 
-const paths = {
-  download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
-  terminal: 'm4 6 5 5-5 5 M12 17h7',
-  github: 'M9 19c-4.5 1.4-4.5-2-6-2.5 M15 22v-3.8c0-1 .1-1.5-.5-2.1 3.3-.4 6.8-1.6 6.8-7.2 0-1.6-.6-2.9-1.5-3.9.2-.5.6-1.9-.2-3.5 0 0-1.2-.4-4 1.5a14 14 0 0 0-7.2 0C5.6 1.1 4.4 1.5 4.4 1.5 3.6 3.1 4 4.5 4.2 5A5.6 5.6 0 0 0 2.7 9c0 5.5 3.5 6.7 6.8 7.1-.5.5-.6 1.2-.6 2.1V22',
-  layers: 'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
-  folder: 'M3 18V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z',
-  sun: 'M12 8a4 4 0 1 0 .01 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
-  moon: 'M20.5 13A8.8 8.8 0 0 1 11 3.5 8.8 8.8 0 1 0 20.5 13Z',
-  menu: 'M3 6h18M3 12h18M3 18h18',
-  close: 'M5 5l14 14M19 5 5 19',
-  brackets: 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
-  phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2',
-  tools: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5',
-}
-
-function Icon({ name }: { name: keyof typeof paths }) {
-  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
-}
-
-function Brand() {
-  return <a className="brand" href="#home" aria-label="Sandul Wimalaweera, home"><span className="brand-icon"><Icon name="terminal" /></span>sandul<span className="brand-accent">.dev</span></a>
+function Tags({ items }: { items: readonly string[] }) {
+  return <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>
 }
 
 function Portfolio() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme || 'dark')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState('home')
-  const menuButton = useRef<HTMLButtonElement>(null)
+  const [active, setActive] = useState('about')
+  const glow = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const targets = sections.map(name => document.getElementById(name.toLowerCase())!)
-    const update = () => {
-      const current = targets.filter(section => section.getBoundingClientRect().top <= 120).at(-1)
+    function highlightSection() {
       const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight
-      setActive(atEnd ? 'contact' : current?.id ?? 'home')
+      const current = targets.filter(target => target.getBoundingClientRect().top <= 120).at(-1)
+      if (atEnd) {
+        // A short section near the footer may not be able to scroll all the way to the top.
+        const linked = targets.find(target => '#' + target.id === window.location.hash)
+        setActive(linked && linked.getBoundingClientRect().top >= 0 ? linked.id : 'contact')
+      } else {
+        setActive(current?.id ?? 'about')
+      }
     }
-    const initialTarget = targets.find(section => '#' + section.id === window.location.hash)
-    initialTarget?.scrollIntoView({ behavior: 'instant' })
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    const initial = targets.find(element => '#' + element.id === window.location.hash)
+    initial?.scrollIntoView({ behavior: 'instant' })
+    highlightSection()
+    window.addEventListener('scroll', highlightSection, { passive: true })
+    window.addEventListener('resize', highlightSection)
+    window.addEventListener('hashchange', highlightSection)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('scroll', highlightSection)
+      window.removeEventListener('resize', highlightSection)
+      window.removeEventListener('hashchange', highlightSection)
     }
   }, [])
 
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    setTheme(next)
-    try { localStorage.setItem('portfolio-theme', next) } catch { /* Storage is optional. */ }
-  }
+  return <div id="home" className="portfolio" onPointerMove={event => {
+    if (event.pointerType !== 'mouse') return
+    glow.current?.style.setProperty('--x', event.clientX + 'px')
+    glow.current?.style.setProperty('--y', event.clientY + 'px')
+  }}>
+    <div className="spotlight" ref={glow} aria-hidden="true" />
+    <a className="skip-link" href="#content">Skip to content</a>
+    <div className="page-layout">
+      <header className="profile">
+        <div className="profile-intro">
+          <h1><a href="#home">Sandul Wimalaweera</a></h1>
+          <p className="role">Software engineering graduate</p>
+          <p className="summary">I build websites with React and Laravel, create WordPress sites for clients, and develop mobile apps with Flutter.</p>
+          <p className="location"><Icon name="pin" />Galle, Sri Lanka</p>
+        </div>
 
-  return <>
-    <a href="#projects" className="skip-link">Skip to projects</a>
-    <header className="masthead" onKeyDown={e => {
-      if (e.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus() }
-    }}>
-      <div className="container topbar">
-        <div onClick={() => setMenuOpen(false)}><Brand /></div>
-        <nav aria-label="Main navigation" id="main-nav" className={menuOpen ? 'nav open' : 'nav'}>
+        <nav className="section-nav" aria-label="Portfolio sections">
           {sections.map(name => {
             const id = name.toLowerCase()
-            return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{name}</a>
+            return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{name}</a>
           })}
         </nav>
-        <div className="header-tools">
-          <button className="icon-button" aria-label={'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme'} onClick={toggleTheme}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
-          <button className="icon-button menu-button" ref={menuButton} aria-controls="main-nav" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
-        </div>
-      </div>
-    </header>
-    <main>
-      <section id="home" className="hero" aria-labelledby="name">
-        <ContourBackdrop />
-        <div className="hero-copy">
-          <p className="greeting">Hello, I’m</p>
-          <h1 id="name">Sandul <span>Wimalaweera</span></h1>
-          <p className="role">Software engineering graduate</p>
-          <p className="summary">I build websites and mobile apps in Galle, Sri Lanka,<br className="wide-break" /> from WordPress sites for clients to on-device tools in Flutter.</p>
-          <div className="actions">
-            <a className="button primary" href="#projects"><Icon name="layers" />View projects</a>
-            <a className="button secondary" href={import.meta.env.BASE_URL + 'sandul-wimalaweera-cv.pdf'} download="Sandul_Wimalaweera_CV.pdf"><Icon name="download" />Download CV</a>
-            <a className="button secondary" href={github}><Icon name="github" />GitHub profile</a>
+
+        <div className="profile-bottom">
+          <div className="social-links">
+            <a href={github} aria-label="GitHub profile" title="GitHub"><Icon name="github" /></a>
+            <a href={linkedin} aria-label="LinkedIn profile" title="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={'mailto:' + email} aria-label="Email Sandul" title="Email"><Icon name="mail" /></a>
+            <ThemeButton />
           </div>
+          <a className="cv-link" href={import.meta.env.BASE_URL + 'sandul-wimalaweera-cv.pdf'} download="Sandul_Wimalaweera_CV.pdf"><Icon name="download" />Download CV</a>
         </div>
-      </section>
+      </header>
 
-      <section id="projects" className="container work-section" aria-labelledby="work-heading">
-        <div className="section-head">
-          <h2 id="work-heading">Selected projects<span className="period">.</span></h2>
-          <a href={github + '?tab=repositories'} className="repo-link"><Icon name="folder" />All repositories</a>
-        </div>
-        <div className="projects-grid">
-          {projects.map(project => <article className="project-card" key={project.kind}>
-            <a className="project-link"
-              href={'website' in project ? project.website : github + '/' + project.repository}
-              aria-label={'website' in project ? 'Visit ' + project.name + ' website' : 'View ' + project.name + ' on GitHub'}>
-              <ProjectCover kind={project.kind} />
-              <div className="card-body">
-                <div className="card-meta">
-                  {project.platform}
-                  {'website' in project ? <span className="live-link-label">Visit website</span> : <Icon name="github" />}
-                </div>
-                <h3>{project.name}</h3>
+      <main id="content" className="reading-column" tabIndex={-1}>
+        <section id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading" className="section-title">About</h2>
+          <div className="prose">
+            <p>I’m a software engineering graduate from the <strong>University of Westminster</strong>. Over the past two years, I’ve built web and mobile apps through university projects, client work, and a year in industry.</p>
+            <p>At <a href="#experience">Weblook International</a>, I worked on responsive websites for clients. For my final-year project, <a href="#suwaderm">SuwaDerm</a>, I took a different route: a Flutter app that runs an image classifier right on the device.</p>
+          </div>
+        </section>
+
+        <section id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading" className="section-title">Experience</h2>
+          <article className="entry">
+            <p className="entry-date">Jul 2024 — Jul 2025</p>
+            <div className="entry-copy">
+              <h3>Intern Web Designer · Weblook International</h3>
+              <p>Colombo, Sri Lanka</p>
+              <p>Built responsive client websites with WordPress and Elementor. Used Figma for design, developed front ends with Vue.js and Bootstrap, and updated live sites in response to client feedback.</p>
+              <Tags items={['WordPress', 'Elementor', 'Figma', 'Vue.js', 'Bootstrap']} />
+            </div>
+          </article>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading" className="section-title">Selected projects</h2>
+          {featuredProjects.map(project => {
+            const href = 'website' in project ? project.website : github + '/' + project.repository
+            return <article id={project.kind} className="project-row" key={project.kind}>
+              <div className="project-art"><ProjectCover kind={project.kind} /></div>
+              <div className="entry-copy">
+                <h3><a href={href} aria-label={'website' in project ? 'Visit ' + project.name + ' website' : 'View ' + project.name + ' on GitHub'}>{project.name}<span aria-hidden="true" className="outbound">↗</span></a></h3>
+                <p className="project-kind">{project.platform}</p>
                 <p>{project.description}</p>
-                <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                <Tags items={project.tags} />
+                {'website' in project && <a className="text-link" href={href}>Visit website</a>}
+                {'thesis' in project && <a className="text-link" href={import.meta.env.BASE_URL + project.thesis} target="_blank" rel="noopener noreferrer" aria-label="View SuwaDerm thesis (PDF, opens in a new tab)"><Icon name="document" />View thesis (PDF)</a>}
               </div>
-            </a>
-          </article>)}
-        </div>
-      </section>
+            </article>
+          })}
+          <a className="text-link" href={import.meta.env.BASE_URL + 'projects/'}>All repositories <span aria-hidden="true">→</span></a>
+        </section>
 
-      <section id="about" className="detail-section"><div className="container about-layout">
-        <h2>About me<span className="period">.</span></h2>
-        <div><p className="about-lead">I’m Sandul, a University of Westminster graduate with over two years of hands-on experience in web and mobile development through academic projects and an industry placement.</p>
-        <p>From July 2024 to July 2025, I worked as an Intern Web Designer at Weblook International in Colombo. I built responsive client websites with WordPress and Elementor, used Figma for design, and worked on front ends with Vue.js and Bootstrap.</p></div>
-      </div></section>
-      <section id="education" className="container about-layout" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education<span className="period">.</span></h2>
-        <div className="education-list">
-          <article>
-            <p className="study-date">2022 – 2026</p>
-            <h3>BEng (Hons) Software Engineering with Industrial Placement</h3>
-            <p>University of Westminster, delivered at the Informatics Institute of Technology (IIT), Colombo.</p>
-            <p>Awarded Upper Second Class Honours on 6 August 2026.</p>
+        <section id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading" className="section-title">Education</h2>
+          <article className="entry">
+            <p className="entry-date">2022 — 2026</p>
+            <div className="entry-copy"><h3>BEng (Hons) Software Engineering with Industrial Placement</h3><p>University of Westminster, delivered at the Informatics Institute of Technology (IIT), Colombo. Awarded Upper Second Class Honours on 6 August 2026.</p></div>
           </article>
-          <article>
-            <p className="study-date">2023 – Present</p>
-            <h3>Advanced Professional Java Developer Program</h3>
-            <p>Academy of Computer Programming and Training</p>
+          <article className="entry">
+            <p className="entry-date">2023 — Present</p>
+            <div className="entry-copy"><h3>Advanced Professional Java Developer Program</h3><p>Academy of Computer Programming and Training</p></div>
           </article>
-          <article>
-            <p className="study-date">A/L: 2021 · O/L: 2018</p>
-            <h3>G.C.E. Advanced Level &amp; Ordinary Level</h3>
-            <p>Richmond College, Galle</p>
+          <article className="entry">
+            <p className="entry-date">A/L: 2021 · O/L: 2018</p>
+            <div className="entry-copy"><h3>G.C.E. Advanced Level &amp; Ordinary Level</h3><p>Richmond College, Galle</p></div>
           </article>
-        </div>
-      </section>
-      <section id="skills" className="container skills-section" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">My toolkit<span className="period">.</span></h2>
-        <div className="skill-grid">{([
-          ['brackets', 'Web development', 'React · TypeScript · Laravel · PHP'],
-          ['phone', 'Mobile development', 'Flutter · Dart · TensorFlow Lite'],
-          ['tools', 'Data & tools', 'Firebase Auth · Firestore · Git · Vite'],
-        ] as const).map(([icon, title, skills]) => <div className="skill" key={title}><Icon name={icon}/><h3>{title}</h3><p>{skills}</p></div>)}</div>
-      </section>
-      <section id="contact" className="contact-section"><div className="container contact-layout">
-        <div><h2>Connect with me<span className="period">.</span></h2><p>I’m looking for opportunities in web and mobile development.</p></div>
-        <address className="contact-details">
-          <a href="mailto:sandulwimalaweera@gmail.com">sandulwimalaweera@gmail.com</a>
-          <a href="tel:+94763553928">+94 76 355 3928</a>
-          <a href="https://www.linkedin.com/in/sandul-wimalaweera-a64456296">LinkedIn: Sandul Wimalaweera</a>
-          <a href={github}>GitHub: @sandulwimalaweera</a>
-        </address>
-      </div></section>
-    </main>
-    <footer className="container footer"><Brand /><span>© {new Date().getFullYear()} Sandul Wimalaweera</span></footer>
-  </>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className="section-title">Skills</h2>
+          {([
+            ['Web development', ['React', 'TypeScript', 'Laravel', 'PHP', 'WordPress']],
+            ['Mobile development', ['Flutter', 'Dart', 'TensorFlow Lite']],
+            ['Data & tools', ['Firebase Auth', 'Firestore', 'Git', 'Vite']],
+          ] as const).map(([title, items]) => <div className="skill-row" key={title}><h3>{title}</h3><Tags items={items} /></div>)}
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="section-title">Contact</h2>
+          <div className="prose"><p>I’m looking for opportunities in web and mobile development. The best way to reach me is by email.</p></div>
+          <address className="contact-links">
+            <a href={'mailto:' + email}>{email}</a>
+            <a href="tel:+94763553928">+94 76 355 3928</a>
+            <a href={linkedin}>LinkedIn: Sandul Wimalaweera</a>
+            <a href={github}>GitHub: @sandulwimalaweera</a>
+          </address>
+        </section>
+        <footer className="page-footer">© {new Date().getFullYear()} Sandul Wimalaweera</footer>
+      </main>
+    </div>
+  </div>
 }
 
 createRoot(document.getElementById('root')!).render(<Portfolio />)

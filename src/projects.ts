@@ -1,0 +1,45 @@
+export const github = 'https://github.com/sandulwimalaweera'
+
+export const featuredProjects = [
+  {
+    kind: 'tours',
+    name: 'Treasury Island Tours',
+    platform: 'Client website',
+    category: 'Web',
+    details: 'Treasury Island Tours needed a way to introduce its services to travellers planning a trip to Sri Lanka. I built a WordPress site where visitors can explore destinations, browse tour packages, and find airport transfer and transport options.',
+    description: 'I built this WordPress site for a Sri Lankan tour operator to showcase island destinations, tour packages, and airport transfers.',
+    tags: ['WordPress'],
+    website: 'https://treasuryislandtours.com/',
+  },
+  {
+    kind: 'tracker',
+    name: 'Personal Tracker',
+    platform: 'Web app',
+    category: 'Web',
+    details: 'Personal Tracker brings tasks, due dates, and progress into a private workspace. The React and TypeScript dashboard displays the work to be done, while a Laravel backend manages the task data.',
+    description: 'A private task dashboard that keeps daily work, deadlines, and progress in one place.',
+    tags: ['React', 'Laravel', 'TypeScript'],
+    repository: 'tdd_ai_app_3',
+  },
+  {
+    kind: 'suwaderm',
+    name: 'SuwaDerm',
+    platform: 'Mobile app',
+    description: 'A skin-support prototype that pairs a photo and a short questionnaire with on-device image classification.',
+    category: 'Mobile',
+    details: 'For my final-year research, I built a Flutter prototype that combines a skin photo with an adaptive questionnaire. A TensorFlow Lite model classifies the image on the device, and the questionnaire uses the image analysis and earlier answers to choose follow-up questions. The thesis documents the research behind the prototype.',
+    tags: ['Flutter', 'TensorFlow Lite', 'Firebase'],
+    repository: 'SUWADERM',
+    thesis: 'suwaderm-thesis.pdf',
+  },
+  {
+    kind: 'expenses',
+    name: 'Expense Tracker',
+    platform: 'Mobile app',
+    description: 'A mobile spending journal with category filters and charts that show where the money goes.',
+    category: 'Mobile',
+    details: 'I built a Flutter journal for recording expenses and reviewing spending by category. Filters and charts turn individual entries into a spending overview. Firebase Authentication handles sign-in, and Cloud Firestore stores the records.',
+    tags: ['Flutter', 'Dart', 'Firestore'],
+    repository: 'expense_tracker',
+  },
+] as const

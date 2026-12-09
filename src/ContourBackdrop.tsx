@@ -45,7 +45,7 @@ export function ContourBackdrop() {
       aria-hidden="true"
       focusable="false"
       fill="none"
-      stroke="var(--contour-color, #43867f)"
+      stroke="var(--contour-color)"
     >
       {peaks.map(peak => (
         <g key={peak.transform} transform={peak.transform}>

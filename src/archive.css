@@ -1,0 +1,51 @@
+﻿.archive {
+  min-height: 100vh;
+  background: radial-gradient(ellipse 65rem 38rem at 20% 0%, var(--glow), transparent);
+}
+.archive-shell { width: min(100% - 3rem, 62rem); margin: auto; }
+.archive-bar, .archive-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.archive-bar { min-height: 4.5rem; border-bottom: 1px solid var(--line); }
+.archive-bar > a, .archive-footer a { color: var(--ink); font-size: .93rem; }
+.archive-bar > a span { margin-right: .45rem; color: var(--accent); }
+.archive-intro { margin: clamp(2.8rem, 7vw, 5rem) 0 1.75rem; }
+.archive h1, .archive h2, .archive h3 { color: var(--ink); }
+.archive-intro h1 { font-size: clamp(2.8rem, 7vw, 5.3rem); letter-spacing: -.06em; line-height: 1.08; }
+.archive-intro p { max-width: 37rem; margin-top: 1rem; }
+.archive-filters, .archive-tags, .archive-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.archive-filters { padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+.archive-filters button {
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  padding: .4rem .8rem;
+  background: transparent;
+  font-size: .9rem;
+}
+.archive-filters button span { margin-left: .28rem; font: .8rem var(--mono); }
+.archive-filters button[aria-pressed=true] { border-color: var(--accent); background: var(--tag-bg); color: var(--accent); }
+.archive-filters button:hover { color: var(--ink); }
+#project-list section { margin-top: 2.35rem; }
+.archive h2 { margin-bottom: 1.1rem; font-size: 1.45rem; letter-spacing: -.03em; }
+.archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.35rem; }
+.archive-card { overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; background: var(--panel); display: flex; flex-direction: column; }
+.archive-card .pc-cover { height: 10.5rem; }
+.archive-card-body { padding: clamp(1rem, 2vw, 1.6rem); flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.archive-meta { color: var(--quiet); font: .77rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.archive h3 { margin: .3rem 0 .7rem; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.025em; }
+.archive-tags { list-style: none; padding: 0; margin: .95rem 0 0; gap: .35rem; }
+.archive-tags li { background: var(--tag-bg); color: var(--accent); border-radius: 1rem; padding: .2rem .62rem; font-size: .78rem; font-weight: 600; }
+.archive-actions { gap: .75rem 1.2rem; padding-top: 1rem; }
+.archive-card-body .archive-actions { margin-top: auto; }
+.archive-actions a, .archive-other a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; }
+.archive a:hover { color: var(--accent); }
+.archive-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr); gap: 2rem; padding: 1.55rem 0; border-top: 1px solid var(--line); }
+.archive-other { border-block: 1px solid var(--line); padding: 1.25rem 0; margin-top: 1rem; }
+.archive-other summary { width: fit-content; color: var(--ink); cursor: pointer; font-weight: 600; }
+.archive-other ul { padding-left: 1.2rem; }
+.archive-other li + li { margin-top: .65rem; }
+.archive-footer { margin: 2.5rem 0 0; padding-bottom: 2.5rem; flex-wrap: wrap; }
+.screen-reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .archive-shell { width: calc(100% - 2.25rem); }
+  .archive-grid, .archive-row { grid-template-columns: 1fr; }
+  .archive-row { gap: 0; }
+}
